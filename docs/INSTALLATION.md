@@ -1,6 +1,6 @@
 # Installation Guide
 
-Complete installation instructions for n8n-skills across all platforms.
+Complete installation instructions for n8n-skills across Agent Skills clients.
 
 ---
 
@@ -36,18 +36,57 @@ npm install -g n8n-mcp
 
 **Note**: `N8N_API_URL` and `N8N_API_KEY` are optional but enable workflow creation/management tools.
 
-### 2. Claude Access
+### 2. Agent Skills Client
 
-You need one of:
-- **Claude Code** (desktop application)
-- **Claude.ai** (web interface)
-- **Claude API** (via SDK)
+You need an AI client that can load Agent Skills or equivalent `SKILL.md` folders, such as:
+- **OpenClaw / Codex / Pi** using workspace skill directories
+- **Claude Code** using plugin or `~/.claude/skills/`
+- **Claude.ai** using uploaded skill zips
+- **SDK/API clients** that inject skill content into the model context
 
 ---
 
 ## Installation Methods
 
-### Method 1: Claude Code (Recommended)
+### Method 1: OpenClaw / Codex / Pi / Other Agent Skill Clients
+
+**Step 1**: Clone the repository
+```bash
+git clone https://github.com/czlonkowski/n8n-skills.git
+cd n8n-skills
+```
+
+**Step 2**: Copy skills to your agent client's skill directory
+
+**OpenClaw example**:
+```bash
+mkdir -p ~/.openclaw/workspace/skills
+cp -r skills/* ~/.openclaw/workspace/skills/
+```
+
+**Codex example**:
+```bash
+mkdir -p ~/.codex/skills
+cp -r skills/* ~/.codex/skills/
+```
+
+**Pi example**:
+```bash
+mkdir -p ~/.pi/agent/skills
+cp -r skills/* ~/.pi/agent/skills/
+```
+
+**Step 3**: Verify installation
+```bash
+ls ~/.openclaw/workspace/skills/
+# Should show: n8n-expression-syntax, n8n-mcp-tools-expert, etc.
+```
+
+**Step 4**: Reload or restart your agent client.
+
+---
+
+### Method 2: Claude Code
 
 **Step 1**: Clone the repository
 ```bash
@@ -81,7 +120,7 @@ ls ~/.claude/skills/
 
 ---
 
-### Method 2: Claude.ai (Web Interface)
+### Method 3: Claude.ai (Web Interface)
 
 **Step 1**: Download skill folders
 
@@ -95,6 +134,8 @@ zip -r n8n-mcp-tools-expert.zip n8n-mcp-tools-expert/
 zip -r n8n-workflow-patterns.zip n8n-workflow-patterns/
 zip -r n8n-validation-expert.zip n8n-validation-expert/
 zip -r n8n-node-configuration.zip n8n-node-configuration/
+zip -r n8n-code-javascript.zip n8n-code-javascript/
+zip -r n8n-code-python.zip n8n-code-python/
 ```
 
 **Step 3**: Upload to Claude.ai
@@ -112,35 +153,20 @@ In a new conversation, type:
 "List my active skills"
 ```
 
-You should see all 5 n8n skills listed.
+You should see all 7 n8n skills listed.
 
 ---
 
-### Method 3: Claude API / SDK
+### Method 4: API / SDK
 
 **Step 1**: Install via package manager
 
-If you're building an application with Claude SDK:
+If you're building an application with an SDK, load the `SKILL.md` files and pass them into your agent's context or skills API. The exact API is client-specific. A minimal directory loader looks like:
 
 ```typescript
-import Anthropic from '@anthropic-ai/sdk';
-
-const client = new Anthropic({
-  apiKey: process.env.ANTHROPIC_API_KEY,
-});
-
 // Load skills from directory
 const skillsDir = './skills';
 const skills = loadSkillsFromDirectory(skillsDir);
-
-const response = await client.messages.create({
-  model: 'claude-sonnet-4-5-20250929',
-  messages: [{
-    role: 'user',
-    content: 'Build a webhook to Slack workflow'
-  }],
-  skills: skills // Pass loaded skills
-});
 ```
 
 **Step 2**: Skill loading function
@@ -171,7 +197,7 @@ function loadSkillsFromDirectory(dir: string) {
 
 **1. Check MCP server availability**
 ```
-Ask Claude: "Can you search for the webhook node using n8n-mcp?"
+Ask your assistant: "Can you search for the webhook node using n8n-mcp?"
 ```
 
 Expected response:
@@ -182,7 +208,7 @@ Found: nodes-base.webhook (Webhook trigger node)
 
 **2. Test skill activation**
 ```
-Ask Claude: "How do I access webhook data in n8n expressions?"
+Ask your assistant: "How do I access webhook data in n8n expressions?"
 ```
 
 Expected response:
@@ -193,10 +219,10 @@ Webhook data is under $json.body...
 
 **3. Test cross-skill composition**
 ```
-Ask Claude: "Build and validate a webhook to Slack workflow"
+Ask your assistant: "Build and validate a webhook to Slack workflow"
 ```
 
-Expected: All 5 skills should activate and work together.
+Expected: The relevant n8n skills should activate and work together.
 
 ---
 
@@ -208,6 +234,9 @@ Expected: All 5 skills should activate and work together.
 
 **Solutions**:
 1. Verify skills are in correct directory:
+   - OpenClaw: `~/.openclaw/workspace/skills/`
+   - Codex: `~/.codex/skills/`
+   - Pi: `~/.pi/agent/skills/`
    - Claude Code: `~/.claude/skills/`
    - Check each skill has `SKILL.md` with frontmatter
 
@@ -219,7 +248,7 @@ Expected: All 5 skills should activate and work together.
    ---
    ```
 
-3. Reload Claude Code or clear cache
+3. Reload your agent client or clear cache
 
 ### MCP Tools Not Available
 
@@ -229,7 +258,7 @@ Expected: All 5 skills should activate and work together.
 1. Verify `.mcp.json` is in correct location
 2. Check n8n-mcp is installed: `npm list -g n8n-mcp`
 3. Test MCP server: `npx n8n-mcp`
-4. Restart Claude Code
+4. Restart your agent client
 
 ### N8N API Tools Missing
 
@@ -246,8 +275,9 @@ Expected: All 5 skills should activate and work together.
 
 **macOS/Linux**:
 ```bash
-sudo chown -R $USER ~/.claude
-chmod -R 755 ~/.claude/skills
+SKILLS_DIR="$HOME/.openclaw/workspace/skills"
+sudo chown -R "$USER" "$SKILLS_DIR"
+chmod -R 755 "$SKILLS_DIR"
 ```
 
 **Windows**: Run PowerShell as Administrator
@@ -257,6 +287,21 @@ chmod -R 755 ~/.claude/skills
 ## Uninstallation
 
 ### Remove All Skills
+
+**OpenClaw**:
+```bash
+rm -rf ~/.openclaw/workspace/skills/n8n-*
+```
+
+**Codex**:
+```bash
+rm -rf ~/.codex/skills/n8n-*
+```
+
+**Pi**:
+```bash
+rm -rf ~/.pi/agent/skills/n8n-*
+```
 
 **Claude Code**:
 ```bash
@@ -270,7 +315,7 @@ rm -rf ~/.claude/skills/n8n-*
 ### Remove Specific Skill
 
 ```bash
-rm -rf ~/.claude/skills/n8n-expression-syntax
+rm -rf ~/.openclaw/workspace/skills/n8n-expression-syntax
 ```
 
 ---
@@ -282,13 +327,13 @@ rm -rf ~/.claude/skills/n8n-expression-syntax
 ```bash
 cd n8n-skills
 git pull origin main
-cp -r skills/* ~/.claude/skills/
+cp -r skills/* ~/.openclaw/workspace/skills/
 ```
 
 ### Update Single Skill
 
 ```bash
-cp -r skills/n8n-expression-syntax ~/.claude/skills/
+cp -r skills/n8n-expression-syntax ~/.openclaw/workspace/skills/
 ```
 
 ---
@@ -301,10 +346,10 @@ If using custom skills directory:
 
 ```bash
 # Set environment variable
-export CLAUDE_SKILLS_DIR="/path/to/custom/skills"
+export AGENT_SKILLS_DIR="/path/to/custom/skills"
 
 # Copy skills
-cp -r skills/* $CLAUDE_SKILLS_DIR/
+cp -r skills/* "$AGENT_SKILLS_DIR"/
 ```
 
 ### Selective Installation
@@ -313,8 +358,8 @@ Install only specific skills:
 
 ```bash
 # Only expression syntax and MCP tools expert
-cp -r skills/n8n-expression-syntax ~/.claude/skills/
-cp -r skills/n8n-mcp-tools-expert ~/.claude/skills/
+cp -r skills/n8n-expression-syntax ~/.openclaw/workspace/skills/
+cp -r skills/n8n-mcp-tools-expert ~/.openclaw/workspace/skills/
 ```
 
 ---

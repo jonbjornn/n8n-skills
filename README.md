@@ -1,6 +1,6 @@
 # n8n-skills
 
-**Expert Claude Code skills for building flawless n8n workflows using the n8n-mcp MCP server**
+**Expert Agent Skills for building flawless n8n workflows using the n8n-mcp MCP server**
 
 [![GitHub stars](https://img.shields.io/github/stars/czlonkowski/n8n-skills?style=social)](https://github.com/czlonkowski/n8n-skills)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
@@ -14,7 +14,7 @@
 
 ## 🎯 What is this?
 
-This repository contains **7 complementary Claude Code skills** that teach AI assistants how to build production-ready n8n workflows using the [n8n-mcp](https://github.com/czlonkowski/n8n-mcp) MCP server.
+This repository contains **7 complementary Agent Skills** that teach AI assistants how to build production-ready n8n workflows using the [n8n-mcp](https://github.com/czlonkowski/n8n-mcp) MCP server.
 
 ### Why These Skills Exist
 
@@ -24,7 +24,7 @@ Building n8n workflows programmatically can be challenging. Common issues includ
 - Not knowing which workflow patterns to use
 - Misconfiguring nodes and their dependencies
 
-These skills solve these problems by teaching Claude:
+These skills solve these problems by teaching an AI assistant:
 - ✅ Correct n8n expression syntax ({{}} patterns)
 - ✅ How to use n8n-mcp tools effectively
 - ✅ Proven workflow patterns from real-world usage
@@ -128,38 +128,34 @@ Write Python code in n8n Code nodes with proper limitations awareness.
 ### Prerequisites
 
 1. **n8n-mcp MCP server** installed and configured ([Installation Guide](https://github.com/czlonkowski/n8n-mcp))
-2. **Claude Code**, Claude.ai, or Claude API access
-3. `.mcp.json` configured with n8n-mcp server
+2. An AI client that supports Agent Skills or equivalent skill loading
+3. MCP configured with n8n-mcp server
 
-### Claude Code
+### OpenClaw / Codex / Pi / Other Agent Skill Clients
 
-**Method 1: Plugin Installation** (Recommended)
-```bash
-# Install directly as a Claude Code plugin
-/plugin install czlonkowski/n8n-skills
-```
-
-**Method 2: Via Marketplace**
-```bash
-# Add as marketplace, then browse and install
-/plugin marketplace add czlonkowski/n8n-skills
-
-# Then browse available plugins
-/plugin install
-# Select "n8n-mcp-skills" from the list
-```
-
-**Method 3: Manual Installation**
+Install the individual skill folders into your client's skill directory:
 ```bash
 # 1. Clone this repository
 git clone https://github.com/czlonkowski/n8n-skills.git
 
-# 2. Copy skills to your Claude Code skills directory
-cp -r n8n-skills/skills/* ~/.claude/skills/
+# 2. Copy skills to your Agent Skills directory
+# Example: OpenClaw workspace skills
+mkdir -p ~/.openclaw/workspace/skills
+cp -r n8n-skills/skills/* ~/.openclaw/workspace/skills/
 
-# 3. Reload Claude Code
+# 3. Reload or restart your agent client
 # Skills will activate automatically
 ```
+
+### Claude Code
+
+Claude Code can still use the bundled plugin metadata:
+
+```bash
+/plugin install czlonkowski/n8n-skills
+```
+
+Or install the same individual skill folders manually into `~/.claude/skills/`.
 
 ### Claude.ai
 
@@ -233,8 +229,8 @@ Each skill includes 3+ evaluations for quality assurance:
 # Run evaluations (if testing framework available)
 npm test
 
-# Or manually test with Claude
-claude-code --skill n8n-expression-syntax "Test webhook data access"
+# Or manually test with your skill-capable agent client
+"Test webhook data access in n8n expressions"
 ```
 
 ---

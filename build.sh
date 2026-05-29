@@ -1,6 +1,6 @@
 #!/bin/bash
 # Build script for n8n-skills distribution packages
-# Creates zip files for both Claude.ai (individual skills) and Claude Code (bundle)
+# Creates individual skill zips and a plugin bundle
 
 set -e
 
@@ -16,9 +16,9 @@ mkdir -p "$DIST_DIR"
 echo "🗑️  Removing old zip files..."
 rm -f "$DIST_DIR"/*.zip
 
-# Build individual skill zips (for Claude.ai)
+# Build individual skill zips (for web-based assistants and manual upload)
 # Structure: skill-name/SKILL.md at zip root (not nested under skills/)
-echo "📦 Building individual skill zips for Claude.ai..."
+echo "📦 Building individual skill zips..."
 
 SKILLS=(
     "n8n-expression-syntax"
@@ -35,8 +35,9 @@ for skill in "${SKILLS[@]}"; do
     (cd skills && zip -rq "../$DIST_DIR/${skill}-v${VERSION}.zip" "${skill}/" -x "*.DS_Store")
 done
 
-# Build complete bundle (for Claude Code)
-echo "📦 Building complete bundle for Claude Code..."
+# Build complete bundle (currently includes Claude Code plugin metadata)
+# Other Agent Skills clients can use the skills/ directory directly.
+echo "📦 Building complete plugin bundle..."
 zip -rq "$DIST_DIR/n8n-mcp-skills-v${VERSION}.zip" \
     .claude-plugin/ \
     README.md \

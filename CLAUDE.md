@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-This is the **n8n-skills** repository - a collection of Claude Code skills designed to teach AI assistants how to build flawless n8n workflows using the n8n-mcp MCP server.
+This is the **n8n-skills** repository - a collection of Agent Skills designed to teach AI assistants how to build flawless n8n workflows using the n8n-mcp MCP server.
 
 **Repository**: https://github.com/czlonkowski/n8n-skills
 
@@ -12,7 +12,7 @@ This is the **n8n-skills** repository - a collection of Claude Code skills desig
 
 **Architecture**:
 - **n8n-mcp MCP Server**: Provides data access (800+ nodes, validation, templates, workflow management)
-- **Claude Skills**: Provides expert guidance on HOW to use MCP tools
+- **Agent Skills**: Provides expert guidance on HOW to use MCP tools
 - **Together**: Expert workflow builder with progressive disclosure
 
 ## Repository Structure
@@ -160,15 +160,15 @@ Skills are designed to work together:
 ## Requirements
 
 - n8n-mcp MCP server installed and configured
-- Claude Code, Claude.ai, or Claude API access
+- An AI assistant or SDK that can load Agent Skills or equivalent `SKILL.md` folders
 - Understanding of n8n workflow concepts
 
 ## Distribution
 
 Available as:
 1. **GitHub Repository**: Full source code and documentation
-2. **Claude Code Plugin**: `npm install @anthropic/claude-code-plugin-n8n-skills`
-3. **Individual Skill Uploads**: For Claude.ai users
+2. **Claude Code Plugin**: available through the `.claude-plugin/` metadata
+3. **Individual Skill Uploads**: For web assistants that support skill zip upload
 
 ## Credits
 

@@ -209,7 +209,7 @@ Create as needed:
 ### Step 6: Test Against Evaluations
 
 **Process**:
-1. Run evaluation scenarios with Claude
+1. Run evaluation scenarios with your AI assistant
 2. Check if expected behaviors occur
 3. Document results
 4. Iterate SKILL.md if needed
@@ -289,7 +289,7 @@ Create as needed:
 ### Manual Testing
 
 ```
-1. Start Claude Code
+1. Start your AI assistant
 2. Load skill
 3. Ask evaluation query
 4. Verify expected behaviors

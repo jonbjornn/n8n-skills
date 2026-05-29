@@ -1,6 +1,6 @@
 # Usage Guide
 
-Learn how to use n8n-skills effectively with Claude.
+Learn how to use n8n-skills effectively with any skill-capable AI assistant.
 
 ---
 
@@ -298,7 +298,7 @@ Skills work **together automatically**. Here's how:
 You: "Find email nodes"
 
 [n8n MCP Tools Expert activates]
-Claude: Uses search_nodes({query: "email"})
+Assistant: Uses search_nodes({query: "email"})
 Returns: Gmail, Email Send, IMAP Email, etc.
 ```
 
@@ -308,7 +308,7 @@ Returns: Gmail, Email Send, IMAP Email, etc.
 You: "My {{$json.name}} is showing undefined in webhook workflow"
 
 [n8n Expression Syntax activates]
-Claude: Webhook data is under .body!
+Assistant: Webhook data is under .body!
 Fix: {{$json.body.name}}
 ```
 
@@ -318,7 +318,7 @@ Fix: {{$json.body.name}}
 You: "Validation says 'binary operator cannot have singleValue'"
 
 [n8n Validation Expert activates]
-Claude: Binary operators (equals, contains) should NOT have singleValue.
+Assistant: Binary operators (equals, contains) should NOT have singleValue.
 Auto-sanitization will fix this on next update.
 ```
 
@@ -328,7 +328,7 @@ Auto-sanitization will fix this on next update.
 You: "Create an AI Agent workflow with HTTP Request tool"
 
 [n8n Workflow Patterns + Node Configuration activate]
-Claude: AI Agent Workflow Pattern:
+Assistant: AI Agent Workflow Pattern:
 1. Connect language model: sourceOutput="ai_languageModel"
 2. Connect tool: sourceOutput="ai_tool"
 3. Connect memory: sourceOutput="ai_memory"
@@ -417,6 +417,29 @@ If API tools unavailable, skills use templates and validation-only workflows.
 
 ---
 
+## Safety: Live n8n Operations
+
+These skills can guide MCP tools that modify live n8n instances. Treat workflow writes, credential changes, activation, test execution, and deletion as production operations unless you know you are connected to a sandbox.
+
+**Require explicit confirmation before running destructive or externally visible operations**:
+- `n8n_delete_workflow` permanently deletes a workflow
+- `n8n_update_partial_workflow` with `activateWorkflow` activates a workflow
+- `n8n_update_partial_workflow` or `n8n_update_full_workflow` changes workflow behavior
+- `n8n_test_workflow` can trigger webhooks, sends, API calls, or other side effects
+- `n8n_manage_credentials` with `create`, `update`, or `delete` changes credential state
+- `n8n_manage_datatable` write/delete operations change stored data
+
+**Recommended workflow**:
+1. Inspect first with read-only tools (`search_nodes`, `get_node`, `n8n_list_workflows`, `n8n_get_workflow`)
+2. Validate before writing (`validate_node`, `validate_workflow`, or `n8n_validate_workflow`)
+3. Use `validateOnly` or `dryRun` options where available
+4. Prefer inactive draft creation before activation
+5. Use credentials instead of hardcoded API keys in node config
+6. Keep workflow version history available for rollback
+7. Run `n8n_audit_instance` periodically for security posture
+
+---
+
 ## Troubleshooting
 
 ### Skill Not Activating
@@ -495,7 +518,7 @@ All relevant skills will activate automatically.
 
 ---
 
-**Ready to build amazing n8n workflows with Claude? Start asking questions!** 🚀
+**Ready to build amazing n8n workflows? Start asking questions!** 🚀
 
 ---
 

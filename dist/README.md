@@ -1,90 +1,58 @@
 # n8n-mcp Skills - Distribution Packages
 
-This folder contains distribution packages for different Claude platforms.
+This folder contains distribution packages for Agent Skills clients.
 
 ## Available Packages
 
-### For Claude.ai / Claude Desktop (Individual Skills)
+### Individual Skill Zips
 
-Upload each skill separately via Settings > Capabilities > Skills (bottom of page):
+Upload each skill separately in assistants that support skill zip upload:
 
 - `n8n-expression-syntax-v1.9.0.zip` - n8n expression syntax and common patterns
-- `n8n-mcp-tools-expert-v1.9.0.zip` - Expert guide for using n8n-mcp tools (recommended to install first)
+- `n8n-mcp-tools-expert-v1.9.0.zip` - Expert guide for using n8n-mcp tools
 - `n8n-workflow-patterns-v1.9.0.zip` - 6 proven workflow architectural patterns
 - `n8n-validation-expert-v1.9.0.zip` - Validation error interpretation and fixing
 - `n8n-node-configuration-v1.9.0.zip` - Operation-aware node configuration
 - `n8n-code-javascript-v1.9.0.zip` - JavaScript in n8n Code nodes
 - `n8n-code-python-v1.9.0.zip` - Python in n8n Code nodes
 
-**Installation:**
-1. Go to Settings > Capabilities > Skills (bottom of page)
-2. Click "Upload Skill"
-3. Select one of the skill zip files above
-4. Repeat for each skill you want to install
+### Complete Plugin Bundle
 
-### Complete Bundle (Claude Code only)
+- `n8n-mcp-skills-v1.9.0.zip` - All 7 skills plus Claude Code plugin metadata
 
-- **`n8n-mcp-skills-v1.9.0.zip`** (174 KB) - All 7 skills in one package
-
-> **This bundle is NOT compatible with Claude.ai or Claude Desktop.** It uses a nested `skills/` directory structure required by Claude Code plugins. For Claude.ai/Desktop, use the individual skill zips above.
-
-**Installation:**
-```bash
-# Claude Code plugin installation
-/plugin install czlonkowski/n8n-skills
-
-# Or install from local file
-/plugin install /path/to/n8n-mcp-skills-v1.9.0.zip
-```
+The bundle is useful for Claude Code plugin installation. Other Agent Skills clients can usually install from the repository `skills/` directory directly.
 
 ## Which Package Should I Use?
 
-| Platform | Package | What You Get |
-|----------|---------|--------------|
-| **Claude.ai / Desktop** | Individual zips | 7 skills (upload separately) |
-| **Claude Code** | Complete bundle OR individual zips | All 7 skills |
-| **Claude API** | Complete bundle | All 7 skills (extract skills/ folder) |
-
----
-
-## Files in This Directory
-
-```
-dist/
-├── n8n-code-javascript-v1.9.0.zip        (34 KB)
-├── n8n-code-python-v1.9.0.zip            (31 KB)
-├── n8n-expression-syntax-v1.9.0.zip      (11 KB)
-├── n8n-mcp-skills-v1.9.0.zip             (174 KB)  Claude Code only
-├── n8n-mcp-tools-expert-v1.9.0.zip       (19 KB)
-├── n8n-node-configuration-v1.9.0.zip     (18 KB)
-├── n8n-validation-expert-v1.9.0.zip      (19 KB)
-├── n8n-workflow-patterns-v1.9.0.zip      (37 KB)
-└── README.md                              (this file)
-```
-
----
+- **OpenClaw** - Copy `skills/*` into `~/.openclaw/workspace/skills/`
+- **Codex** - Copy `skills/*` into `~/.codex/skills/`
+- **Pi** - Copy `skills/*` into `~/.pi/agent/skills/`
+- **Claude Code** - Use the complete plugin bundle or copy individual skills into `~/.claude/skills/`
+- **Claude.ai / web assistants** - Upload individual zips separately
+- **API / SDK** - Extract the `skills/` folder and load the `SKILL.md` files programmatically
 
 ## What's Included in Each Package
 
-### Individual Skill Packages (Claude.ai / Desktop / Code)
+### Individual Skill Packages
 
-Each zip contains a skill folder at the root with:
+Each zip contains a skill folder at the root:
+
 ```
 <skill-name>/
-├── SKILL.md              # Main skill instructions with YAML frontmatter
-├── [Reference files]     # Additional documentation and guides
-└── README.md             # Skill metadata and statistics
+├── SKILL.md
+├── README.md
+└── [Reference files]
 ```
 
-### Bundle Package (Claude Code only)
+### Complete Plugin Bundle
 
 ```
 .claude-plugin/
-  ├── plugin.json      # Claude Code plugin metadata
-  └── marketplace.json # Marketplace listing metadata
-README.md              # Project overview and documentation
-LICENSE                # MIT License
-skills/                # All 7 skills in subfolders
+  ├── plugin.json
+  └── marketplace.json
+README.md
+LICENSE
+skills/
   ├── n8n-expression-syntax/
   ├── n8n-mcp-tools-expert/
   ├── n8n-workflow-patterns/
@@ -117,32 +85,33 @@ After installation, test skills by asking:
 
 ## Requirements
 
-- **n8n-mcp MCP server** installed and configured ([Installation Guide](https://github.com/czlonkowski/n8n-mcp))
-- **Claude Pro, Max, Team, or Enterprise** plan (for Claude.ai skills)
-- **.mcp.json** configured with n8n-mcp server
+- n8n-mcp MCP server installed and configured
+- An AI assistant or SDK that can load Agent Skills or equivalent `SKILL.md` folders
+- MCP configured with n8n-mcp server when using MCP-backed tools
 
 ## Documentation
 
 For detailed installation instructions, see:
+
 - Main README: `../README.md`
 - Installation Guide: `../docs/INSTALLATION.md`
 - Usage Guide: `../docs/USAGE.md`
 
 ## Troubleshooting
 
-**Claude.ai Error: "Zip must contain exactly one SKILL.md file"**
-- Use the individual skill zips, not the bundle
+**Zip upload error: "Zip must contain exactly one SKILL.md file"**
+- Use the individual skill zips, not the complete plugin bundle
 - Each skill must be uploaded separately
 
-**Claude Code: Skills not activating**
-- Verify skills are in `~/.claude/skills/` directory
+**Skills not activating**
+- Verify skills are in your client's skill directory
 - Check that n8n-mcp MCP server is running
-- Reload Claude Code
+- Reload or restart your agent client
 
 **Skills not triggering**
 - Skills activate based on keywords in your queries
 - Try more specific questions matching skill descriptions
-- Check that SKILL.md files have correct frontmatter
+- Check that `SKILL.md` files have valid YAML frontmatter
 
 ## License
 

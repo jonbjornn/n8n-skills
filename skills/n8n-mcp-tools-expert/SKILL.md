@@ -46,6 +46,34 @@ n8n-mcp provides tools organized into categories:
 
 ---
 
+## Safety for Live n8n Instances
+
+Assume n8n API tools may affect a live production instance unless the user confirms otherwise.
+
+Read-only and validation tools are safe to use for discovery:
+- `search_nodes`
+- `get_node`
+- `validate_node`
+- `validate_workflow`
+- `n8n_list_workflows`
+- `n8n_get_workflow`
+- `n8n_validate_workflow`
+
+Ask for explicit confirmation before running operations that write, activate, trigger, or delete:
+- `n8n_create_workflow`
+- `n8n_update_partial_workflow`
+- `n8n_update_full_workflow`
+- `n8n_test_workflow`
+- `n8n_deploy_template`
+- `n8n_delete_workflow`
+- `n8n_manage_credentials` with `create`, `update`, or `delete`
+- `n8n_manage_datatable` write/delete actions
+- `n8n_workflow_versions` rollback/delete/truncate modes
+
+When possible, validate first, use `validateOnly` or `dryRun`, create inactive drafts, and prefer credential references over hardcoded secrets.
+
+---
+
 ## Tool Selection Guide
 
 ### Finding the Right Node
